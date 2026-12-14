@@ -1,0 +1,82 @@
+{
+  "name": "@chatwoot/showcase",
+  "version": "0.1.0",
+  "description": "Lightweight component explorer for Vue 3 and Vite: reads stories without running them, renders them in one reused sandbox, and builds to static files you can host anywhere.",
+  "license": "MIT",
+  "author": "Sivin Varghese",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chatwoot/showcase.git"
+  },
+  "type": "module",
+  "bin": {
+    "showcase": "./bin/showcase.js"
+  },
+  "main": "./src/node/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/node/index.js",
+      "default": "./src/node/index.js"
+    },
+    "./client": {
+      "types": "./types/client.d.ts",
+      "import": "./src/client/index.js",
+      "default": "./src/client/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "!src/**/specs",
+    "dist",
+    "types"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "storybook",
+    "histoire",
+    "component-explorer",
+    "design-system",
+    "vite",
+    "vue",
+    "stories"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "build": "vite build --config shell/vite.config.js",
+    "dev:shell": "vite build --config shell/vite.config.js --watch",
+    "example": "node bin/showcase.js dev examples/vue",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm build && pnpm test"
+  },
+  "dependencies": {
+    "marked": "^18.4.1"
+  },
+  "peerDependencies": {
+    "axe-core": "^4.5.0",
+    "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0",
+    "vue": "^3.4.0"
+  },
+  "peerDependenciesMeta": {
+    "axe-core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "axe-core": "^4.14.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47"
+  }
+}
